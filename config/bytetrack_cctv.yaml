@@ -1,0 +1,9 @@
+# 고정형 CCTV의 원거리 사람과 짧은 가림을 위한 ByteTrack 설정.
+# 낮은 confidence 탐지는 새 트랙을 만들지 않고 기존 트랙 복구에만 활용한다.
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.05
+new_track_thresh: 0.25
+track_buffer: 60
+match_thresh: 0.85
+fuse_score: true

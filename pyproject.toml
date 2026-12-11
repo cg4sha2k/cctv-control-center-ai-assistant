@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cctv-support"
+version = "0.1.0"
+description = "CCTV pose tracking and local risk-candidate extraction PoC"
+readme = "README.md"
+authors = [{ name = "정시우 (HeeV2k)" }]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "opencv-python>=4.10,<6",
+  "lap>=0.5.12,<0.6",
+  "PyYAML>=6.0,<7",
+  "ultralytics>=8.4.189,<8.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.8,<1",
+]
+presentation = [
+  "python-pptx>=1.0,<2",
+]
+
+[project.scripts]
+cctv-support = "cctv_support.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

@@ -1,0 +1,54 @@
+# UR Fall Detection Dataset 전용 실행 예시.
+# 공식 MP4는 왼쪽 depth, 오른쪽 RGB가 결합되어 있으므로 RGB 절반만 자른다.
+camera:
+  camera_id: "URFD-fall-01-cam0"
+  source: "sample.mp4"
+  crop_rect: [0.5, 0.0, 1.0, 1.0]
+  roi_polygon: []
+  privacy_masks: []
+
+model:
+  weights: "yolo11s-pose.pt"
+  device: "0"
+  image_size: 640
+  confidence: 0.25
+  iou: 0.70
+  quantize: 16
+  tracker: "bytetrack.yaml"
+
+runtime:
+  inference_fps: 8.0
+  evidence_fps: 2.0
+  jpeg_quality: 82
+  display: false
+  reconnect_delay_sec: 2.0
+  track_expire_sec: 3.0
+  track_handoff_max_sec: 0.0
+  track_handoff_max_distance: 0.75
+
+analysis:
+  history_sec: 15.0
+  keypoint_confidence: 0.30
+  min_pose_quality: 0.45
+  low_aspect_ratio: 0.90
+  low_torso_angle_deg: 55.0
+  low_height_ratio: 0.68
+  rapid_center_drop: 0.12
+  rapid_angle_change_deg: 25.0
+  movement_low_threshold: 0.025
+  low_confirm_sec: 0.75
+  immobile_confirm_sec: 3.0
+  risk_low_duration_sec: 5.0
+  recovery_confirm_sec: 1.0
+  cooldown_sec: 20.0
+
+evidence:
+  output_dir: "runtime/events"
+  buffer_sec: 15.0
+  post_event_sec: 5.0
+  frame_offsets_sec: [-8.0, -4.0, -2.0, 0.0, 2.0, 5.0]
+  max_frame_gap_sec: 1.0
+
+diagnostics:
+  enabled: false
+  output_dir: "runtime/diagnostics"

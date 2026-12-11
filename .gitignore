@@ -1,0 +1,19 @@
+.venv/
+.venv.incomplete/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+runtime/
+*.pt
+*.engine
+*.onnx
+
+
+# 내부 작업 문서와 발표 자료 (저장소에 올리지 않는다)
+agents.md
+readme.txt
+*.pptx
+docs/deck_build/
+tools/build_progress_ppt.py
+*.egg-info/
